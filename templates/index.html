@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>MULTI-CALCULATOR SYSTEM v1.0 // WEST COAST EDITION</title>
+    <style>
+        body {
+            /* ท้องฟ้าพระอาทิตย์ตก West Coast / California Love โทนส้มทอง-แดงเบอร์กันดี-ม่วงหม่น */
+            background-color: #16090e;
+            background-image:
+                radial-gradient(circle at 50% 44%, rgba(251, 146, 60, 0.65) 0%, rgba(220, 38, 38, 0.34) 28%, transparent 56%),
+                radial-gradient(circle at 18% 20%, rgba(245, 158, 11, 0.22) 0%, transparent 45%),
+                linear-gradient(180deg, #12081c 0%, #3b132b 34%, #881337 58%, #d97706 76%, #1a0b10 100%);
+            background-attachment: fixed;
+            background-size: cover;
+            font-family: "Courier New", Courier, monospace;
+            color: #fef3c7;
+            margin: 18px 24px 160px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* เส้นสแกนไลน์และขอบมืดสไตล์ VHS / West Coast Cassette ยุค 90s */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                repeating-linear-gradient(
+                    to bottom,
+                    rgba(0, 0, 0, 0) 0px,
+                    rgba(0, 0, 0, 0) 2px,
+                    rgba(0, 0, 0, 0.16) 3px,
+                    rgba(0, 0, 0, 0.16) 4px
+                ),
+                radial-gradient(circle at center, transparent 48%, rgba(8, 3, 10, 0.68) 100%);
+        }
+
+        /* ฉาก West Coast / California Love */
+        .westcoast-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .westcoast-svg {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 52vh;
+            min-height: 290px;
+            opacity: 0.94;
+        }
+
+        /* ฝั่งซ้าย: ป้ายถนน Compton / West Coast + ลำโพง Boombox วางพ้นขอบกล่อง */
+        .westcoast-left-props {
+            position: absolute;
+            bottom: 22px;
+            left: 2%;
+            width: 205px;
+            height: 205px;
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.82));
+        }
+
+        .boombox-speaker {
+            transform-origin: center;
+            animation: bassThump 0.55s ease-in-out infinite alternate;
+        }
+
+        @keyframes bassThump {
+            0% { transform: scale(0.95); }
+            100% { transform: scale(1.08); }
+        }
+
+        /* ฝั่งขวา: ซีนรวมรถ Lowrider + แกงค์ยุค 90s ยืนพิงรถเท่ๆ เห็นเต็มตัวไม่ถูกกล่องบัง */
+        .lowrider-crew-scene {
+            position: absolute;
+            bottom: 18px;
+            right: 2%;
+            width: 455px;
+            height: 170px;
+            filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.85));
+        }
+
+        /* ตัวถังรถ Lowrider กระดกเบาๆ จังหวะ G-Funk */
+        .lowrider-body {
+            transform-origin: 280px 118px;
+            animation: gfunkBounce 2.4s ease-in-out infinite;
+        }
+
+        .front-wheel {
+            animation: gfunkFrontWheel 2.4s ease-in-out infinite;
+        }
+
+        .rear-wheel {
+            animation: gfunkRearWheel 2.4s ease-in-out infinite;
+        }
+
+        .car-shadow {
+            transform-origin: 280px 146px;
+            animation: gfunkShadow 2.4s ease-in-out infinite;
+        }
+
+        /* คนที่ยืนพิงหน้ารถ/ข้างรถขยับโยกหัวตามจังหวะเบาๆ */
+        .crew-lean {
+            transform-origin: bottom center;
+            animation: crewGroove 2.8s ease-in-out infinite alternate;
+        }
+
+        .crew-lean.c2 {
+            animation-delay: -0.9s;
+        }
+
+        .crew-lean.c3 {
+            animation-delay: -1.7s;
+        }
+
+        @keyframes crewGroove {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-2.5px); }
+        }
+
+        @keyframes gfunkBounce {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            22% {
+                transform: translateY(-7px) rotate(-9deg);
+            }
+            45% {
+                transform: translateY(1px) rotate(1deg);
+            }
+            72% {
+                transform: translateY(-6px) rotate(8deg);
+            }
+        }
+
+        @keyframes gfunkFrontWheel {
+            0%, 100% { transform: translateY(0px); }
+            22% { transform: translateY(-10px); }
+            45% { transform: translateY(0px); }
+        }
+
+        @keyframes gfunkRearWheel {
+            0%, 100% { transform: translateY(0px); }
+            48% { transform: translateY(0px); }
+            72% { transform: translateY(-9px); }
+        }
+
+        @keyframes gfunkShadow {
+            0%, 100% {
+                transform: scaleX(1);
+                opacity: 0.65;
+            }
+            22%, 72% {
+                transform: scaleX(0.86);
+                opacity: 0.4;
+            }
+        }
+
+        /* เลเยอร์เก็บอิโมจิและรูปทรงลอยไปมาบนพื้นหลัง */
+        .floating-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floater {
+            position: absolute;
+            bottom: -60px;
+            user-select: none;
+            opacity: 0.72;
+            animation: floatUp linear infinite;
+            filter: drop-shadow(0 0 8px rgba(244, 114, 182, 0.85));
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg) scale(0.9);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.82;
+            }
+            50% {
+                transform: translateY(-55vh) translateX(25px) rotate(180deg) scale(1.1);
+            }
+            85% {
+                opacity: 0.75;
+            }
+            100% {
+                transform: translateY(-115vh) translateX(-20px) rotate(360deg) scale(0.95);
+                opacity: 0;
+            }
+        }
+
+        /* กรอบหน้าต่างสไตล์ Old School Hip-Hop / G-Funk Deck ขนาดกว้างพอดี ไม่เล็กจนมองยาก */
+        .window {
+            position: relative;
+            z-index: 2;
+            max-width: 620px;
+            width: 100%;
+            margin: 0 auto;
+            background: linear-gradient(160deg, rgba(20, 10, 14, 0.9), rgba(45, 14, 24, 0.86));
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid #f59e0b;
+            outline: 2px solid rgba(220, 38, 38, 0.75);
+            outline-offset: 4px;
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.8), 0 0 30px rgba(245, 158, 11, 0.24);
+            padding: 5px;
+        }
+
+        .title-bar {
+            background: linear-gradient(90deg, #111111 0%, #7f1d1d 48%, #d97706 100%);
+            color: #fef3c7;
+            font-weight: bold;
+            padding: 7px 12px;
+            font-size: 13.5px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid #fbbf24;
+        }
+
+        .content {
+            padding: 12px 14px;
+        }
+
+        /* ส่วนเลือกเมนูและกรอกข้อมูล สไตล์ West Coast Boombox / Lowrider Console */
+        .input-panel {
+            background: linear-gradient(145deg, rgba(16, 8, 12, 0.9), rgba(69, 14, 26, 0.78));
+            border: 1.5px solid rgba(251, 191, 36, 0.65);
+            box-shadow: inset 0 0 0 1px rgba(239, 68, 68, 0.35), 0 8px 22px rgba(0, 0, 0, 0.5);
+            color: #fde68a;
+            margin-bottom: 12px;
+            padding: 11px 13px;
+        }
+
+        .input-panel legend {
+            font-weight: bold;
+            padding: 2px 9px;
+            font-size: 13px;
+            color: #111111;
+            background: linear-gradient(90deg, #fbbf24 0%, #f97316 100%);
+            border: 1px solid #fef3c7;
+            letter-spacing: 0.5px;
+        }
+
+        .input-panel td {
+            color: #fde68a;
+            font-size: 13.5px;
+            font-weight: bold;
+            padding: 5px 4px;
+        }
+
+        .input-panel select,
+        .input-panel input[type="number"] {
+            background-color: rgba(10, 5, 8, 0.9);
+            color: #fef3c7;
+            border: 1.5px solid rgba(245, 158, 11, 0.6);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .input-panel select:focus,
+        .input-panel input[type="number"]:focus {
+            outline: none;
+            background-color: rgba(22, 9, 14, 0.98);
+            border-color: #fde047;
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.55), inset 0 2px 6px rgba(0, 0, 0, 0.7);
+        }
+
+        .input-panel .btn {
+            background: linear-gradient(90deg, #991b1b 0%, #d97706 55%, #fbbf24 100%);
+            color: #111111;
+            border: 1.5px solid #fef3c7;
+            box-shadow: 0 4px 14px rgba(217, 119, 6, 0.45);
+            letter-spacing: 0.7px;
+            transition: transform 0.12s ease, filter 0.2s ease;
+        }
+
+        .input-panel .btn:hover {
+            filter: brightness(1.14);
+        }
+
+        .input-panel .btn:active {
+            transform: translateY(1px);
+            filter: brightness(0.95);
+        }
+
+        /* กรอบส่วนอื่นๆ โทน Hip-Hop Old School */
+        fieldset {
+            background-color: rgba(16, 8, 12, 0.84);
+            border: 1.5px solid rgba(217, 119, 6, 0.55);
+            margin-bottom: 12px;
+            padding: 11px 13px;
+        }
+
+        legend {
+            font-weight: bold;
+            padding: 2px 9px;
+            font-size: 13px;
+            color: #fde68a;
+            background-color: rgba(127, 29, 29, 0.9);
+            border: 1px solid rgba(251, 191, 36, 0.5);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 5px 4px;
+        }
+
+        select, input[type="number"] {
+            width: 100%;
+            box-sizing: border-box;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 14px;
+            padding: 6px 8px;
+        }
+
+        .btn {
+            padding: 7px 18px;
+            font-size: 13.5px;
+            font-family: "Courier New", Courier, monospace;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .output-box {
+            background-color: #090507;
+            color: #4ade80;
+            padding: 10px 12px;
+            font-size: 14.5px;
+            border: 1.5px solid rgba(251, 191, 36, 0.45);
+            box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.75);
+        }
+
+        .footer {
+            text-align: right;
+            font-size: 11.5px;
+            color: #fbbf24;
+            letter-spacing: 0.7px;
+            opacity: 0.88;
+            margin-top: 8px;
+        }
+
+        /* หน้าจอขนาดกลาง/เล็ก จัดระยะให้ตัวละครไม่ถูกทับจนหาย */
+        @media (max-width: 1180px) {
+            body {
+                margin-bottom: 190px;
+            }
+            .westcoast-left-props {
+                transform: scale(0.82);
+                transform-origin: bottom left;
+            }
+            .lowrider-crew-scene {
+                transform: scale(0.84);
+                transform-origin: bottom right;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ฉาก West Coast / California Love -->
+<div class="westcoast-bg">
+    <svg class="westcoast-svg" viewBox="0 0 1440 500" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="westSun" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fde047"/>
+                <stop offset="50%" stop-color="#f97316"/>
+                <stop offset="100%" stop-color="#be123c"/>
+            </linearGradient>
+        </defs>
+
+        <!-- ดวงอาทิตย์สไตล์ West Coast Retro -->
+        <circle cx="720" cy="215" r="115" fill="url(#westSun)" opacity="0.82"/>
+        <rect x="595" y="218" width="250" height="5" fill="#2b0d1b"/>
+        <rect x="595" y="232" width="250" height="7" fill="#2b0d1b"/>
+        <rect x="595" y="249" width="250" height="9" fill="#2b0d1b"/>
+        <rect x="595" y="269" width="250" height="11" fill="#2b0d1b"/>
+
+        <!-- เงาอาคารและเส้นขอบฟ้าเมือง LA / Compton -->
+        <path d="M0,335 L90,335 L90,295 L135,295 L135,320 L210,320 L210,275 L265,275 L265,330 L390,330 L390,290 L440,290 L440,335 L1020,335 L1020,285 L1075,285 L1075,315 L1180,315 L1180,270 L1245,270 L1245,325 L1440,325 L1440,500 L0,500 Z" fill="#170812" opacity="0.88"/>
+
+        <!-- ต้นปาล์มฝั่งซ้ายและขวา -->
+        <g fill="#0e050b">
+            <path d="M115,355 Q128,255 110,158 L120,158 Q138,255 128,355 Z"/>
+            <path d="M116,162 Q70,132 38,170 Q76,150 116,166 Z"/>
+            <path d="M116,162 Q65,172 46,214 Q80,180 116,168 Z"/>
+            <path d="M116,162 Q155,125 195,158 Q155,145 116,166 Z"/>
+            <path d="M116,162 Q165,168 188,208 Q150,178 116,168 Z"/>
+            <path d="M116,158 Q112,118 86,105 Q110,128 112,158 Z"/>
+        </g>
+
+        <g fill="#0e050b" transform="translate(1210, 20) scale(0.88)">
+            <path d="M115,355 Q102,255 120,158 L110,158 Q92,255 102,355 Z"/>
+            <path d="M116,162 Q70,132 38,170 Q76,150 116,166 Z"/>
+            <path d="M116,162 Q65,172 46,214 Q80,180 116,168 Z"/>
+            <path d="M116,162 Q155,125 195,158 Q155,145 116,166 Z"/>
+            <path d="M116,162 Q165,168 188,208 Q150,178 116,168 Z"/>
+        </g>
+
+        <!-- ถนนยางมะตอยด้านล่าง -->
+        <rect x="0" y="345" width="1440" height="155" fill="#0b0509"/>
+        <line x1="0" y1="345" x2="1440" y2="345" stroke="#f59e0b" stroke-width="2.5" opacity="0.7"/>
+        <line x1="0" y1="392" x2="1440" y2="392" stroke="#fbbf24" stroke-width="3.5" stroke-dasharray="34 24" opacity="0.6"/>
+    </svg>
+
+    <!-- ฝั่งซ้าย: ป้ายถนน West Coast + Boombox วางริมทาง -->
+    <div class="westcoast-left-props">
+        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+            <rect x="46" y="24" width="5" height="184" fill="#29121a" stroke="#f59e0b" stroke-width="0.8"/>
+            <rect x="14" y="34" width="76" height="18" rx="2" fill="#180a10" stroke="#fbbf24" stroke-width="1.4"/>
+            <text x="52" y="46" text-anchor="middle" fill="#fde68a" font-size="9" font-weight="bold" font-family="Courier New">COMPTON</text>
+            <rect x="20" y="55" width="68" height="16" rx="2" fill="#7f1d1d" stroke="#fbbf24" stroke-width="1.2"/>
+            <text x="54" y="66" text-anchor="middle" fill="#fef3c7" font-size="8.5" font-weight="bold" font-family="Courier New">WEST SIDE</text>
+
+            <g transform="translate(86, 152)">
+                <rect x="0" y="10" width="84" height="44" rx="4" fill="#1c0d14" stroke="#fbbf24" stroke-width="1.5"/>
+                <path d="M18,10 L18,3 L66,3 L66,10" stroke="#fbbf24" stroke-width="2.5" fill="none"/>
+                <circle class="boombox-speaker" cx="20" cy="32" r="12" fill="#0d0508" stroke="#f97316" stroke-width="2"/>
+                <circle cx="20" cy="32" r="4" fill="#fde047"/>
+                <circle class="boombox-speaker" cx="64" cy="32" r="12" fill="#0d0508" stroke="#f97316" stroke-width="2"/>
+                <circle cx="64" cy="32" r="4" fill="#fde047"/>
+                <rect x="35" y="23" width="14" height="16" rx="1" fill="#2d121c" stroke="#fde68a" stroke-width="1"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- ฝั่งขวา: ซีนรวมแกงค์ยุค 90s ยืนพิงรถ Lowrider เท่ๆ -->
+    <div class="lowrider-crew-scene">
+        <svg viewBox="0 0 440 165" xmlns="http://www.w3.org/2000/svg">
+            <ellipse class="car-shadow" cx="275" cy="146" rx="125" ry="7" fill="#050204"/>
+            <ellipse cx="135" cy="148" rx="95" ry="6" fill="#050204" opacity="0.85"/>
+
+            <!-- รถ Lowrider คันหลัก -->
+            <g class="lowrider-body">
+                <path d="M192,98 L210,74 L288,74 L312,98 Z" fill="#2b0c16"/>
+                <path d="M215,79 L280,79 L298,97 L200,97 Z" fill="#b91c1c" opacity="0.82"/>
+                <path d="M148,108 L158,98 L358,98 L374,109 L370,119 L150,119 Z" fill="#14070c" stroke="#f59e0b" stroke-width="1"/>
+                <rect x="160" y="105" width="198" height="4.5" rx="2" fill="#fbbf24"/>
+                <rect x="168" y="111" width="180" height="2" rx="1" fill="#ef4444"/>
+                <rect x="142" y="113" width="16" height="5.5" rx="2" fill="#f3f4f6"/>
+                <rect x="366" y="113" width="16" height="5.5" rx="2" fill="#f3f4f6"/>
+                <circle cx="370" cy="105" r="3.8" fill="#fef08a"/>
+            </g>
+
+            <!-- ล้อหน้า-ล้อหลัง Lowrider -->
+            <g class="front-wheel">
+                <circle cx="336" cy="122" r="13" fill="#090406" stroke="#fef3c7" stroke-width="2.5"/>
+                <circle cx="336" cy="122" r="5.5" fill="#f59e0b"/>
+            </g>
+            <g class="rear-wheel">
+                <circle cx="196" cy="122" r="13" fill="#090406" stroke="#fef3c7" stroke-width="2.5"/>
+                <circle cx="196" cy="122" r="5.5" fill="#f59e0b"/>
+            </g>
+
+            <!-- คนที่ 1 (ซ้ายสุดของแกงค์): ยืนกอดอกเท่ๆ ข้างกลุ่ม -->
+            <g class="crew-lean" stroke="#fbbf24" stroke-width="1.3" stroke-linejoin="round">
+                <circle cx="62" cy="58" r="9.5" fill="#2d121c"/>
+                <path d="M51,54 Q62,44 75,53 L78,56 L51,56 Z" fill="#18080e"/>
+                <path d="M48,70 L76,70 L79,108 L45,108 Z" fill="#3b1322"/>
+                <path d="M47,76 L75,82" stroke="#fde68a" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M54,108 L50,145" stroke="#1e0b13" stroke-width="7.5" stroke-linecap="round"/>
+                <path d="M70,108 L75,145" stroke="#1e0b13" stroke-width="7.5" stroke-linecap="round"/>
+            </g>
+
+            <!-- คนที่ 2 (ตัวหลักคล้าย 2Pac): ยืนพิงกระโปรงหน้ารถ Lowrider + ผ้าพันหัว Bandana แดง -->
+            <g class="crew-lean c2" stroke="#fde68a" stroke-width="1.5" stroke-linejoin="round">
+                <circle cx="128" cy="54" r="10.5" fill="#381421"/>
+                <path d="M117,51 Q128,42 139,51 L139,56 Q128,49 117,56 Z" fill="#ef4444"/>
+                <path d="M117,53 L107,60 L111,64 L118,57 Z" fill="#ef4444"/>
+                <path d="M112,67 L140,67 L148,108 L116,108 Z" fill="#4c1528"/>
+                <path d="M120,68 Q127,81 134,68" stroke="#fde047" stroke-width="2.2" fill="none"/>
+                <path d="M113,72 L104,88 L115,96" stroke="#381421" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M139,72 L156,98" stroke="#381421" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+                <path d="M123,108 L116,146" stroke="#240d16" stroke-width="8.5" stroke-linecap="round"/>
+                <path d="M139,108 L130,146" stroke="#240d16" stroke-width="8.5" stroke-linecap="round"/>
+            </g>
+
+            <!-- คนที่ 3 (เพื่อนร่วมแกงค์อีกคน): ยืนพิงด้านข้างตัวรถ/ประตู -->
+            <g class="crew-lean c3" stroke="#fbbf24" stroke-width="1.3" stroke-linejoin="round">
+                <circle cx="246" cy="52" r="9.5" fill="#2d121c"/>
+                <path d="M236,47 Q246,38 256,47 Z" fill="#b91c1c"/>
+                <path d="M233,64 L259,64 L262,102 L230,102 Z" fill="#3b1322"/>
+                <path d="M232,69 L222,86" stroke="#2d121c" stroke-width="6" stroke-linecap="round"/>
+                <path d="M259,69 L268,85" stroke="#2d121c" stroke-width="6" stroke-linecap="round"/>
+                <path d="M238,119 L235,146" stroke="#1e0b13" stroke-width="7.5" stroke-linecap="round"/>
+                <path d="M254,119 L258,146" stroke="#1e0b13" stroke-width="7.5" stroke-linecap="round"/>
+            </g>
+        </svg>
+    </div>
+</div>
+
+<!-- พื้นที่สำหรับรูปทรงและอิโมจิลอยไปมาบนพื้นหลัง -->
+<div class="floating-bg" id="floatingBg"></div>
+
+<div class="window">
+    <div class="title-bar">
+        <span>CALC_ENGINE.EXE // WEST COAST G-FUNK EDITION</span>
+        <span>[X]</span>
+    </div>
+
+    <div class="content">
+        <form method="POST">
+            <fieldset class="input-panel">
+                <legend>1. เลือกเมนูการทำงาน (Select Operation)</legend>
+                <select name="menu" id="menuSelect" onchange="updateFields()">
+                    <option value="1" {% if selected_menu == '1' %}selected{% endif %}>01: หาพื้นที่สี่เหลี่ยม (Rectangle Area)</option>
+                    <option value="2" {% if selected_menu == '2' %}selected{% endif %}>02: หาพื้นที่สามเหลี่ยม (Triangle Area)</option>
+                    <option value="3" {% if selected_menu == '3' %}selected{% endif %}>03: หาพื้นที่วงกลม (Circle Area)</option>
+                    <option value="4" {% if selected_menu == '4' %}selected{% endif %}>04: หาจำนวนเกย์ในกลุ่ม (Gay Detective)</option>
+                    <option value="5" {% if selected_menu == '5' %}selected{% endif %}>05: หาพื้นที่สี่เหลี่ยมคางหมู (Trapezoid Area)</option>
+                    <option value="6" {% if selected_menu == '6' %}selected{% endif %}>06: หาเปอร์เซ็นต์ (Percent Area)</option>
+                    <option value="7" {% if selected_menu == '7' %}selected{% endif %}>07: แปลงเซนติเมตรเป็นกิโลเมตร (Cm to Km)</option>
+                    <option value="8" {% if selected_menu == '8' %}selected{% endif %}>08: แปลงเซนติเมตรเป็นมิลลิเมตร (Cm to Mm)</option>
+                    <option value="9" {% if selected_menu == '9' %}selected{% endif %}>09: หาเลขคู่เลขคี่ (Odd / Even)</option>
+                    <option value="10" {% if selected_menu == '10' %}selected{% endif %}>10: แปลงองศาเซลเซียสเป็นฟาเรนไฮต์ (Cel to Far)</option>
+                    <option value="11" {% if selected_menu == '11' %}selected{% endif %}>11: ตรวจสอบจำนวนเฉพาะ (Prime Number)</option>
+                    <option value="12" {% if selected_menu == '12' %}selected{% endif %}>12: หาความเร็วลม (Wind Speed)</option>
+                    <option value="13" {% if selected_menu == '13' %}selected{% endif %}>13: หาความเร็วของเสียง (Sound Speed)</option>
+                    <option value="14" {% if selected_menu == '14' %}selected{% endif %}>14: หาความเร็วของแสง (Light Speed)</option>
+                    <option value="15" {% if selected_menu == '15' %}selected{% endif %}>15: หาความเร็วของม้า (Horse Speed)</option>
+                </select>
+            </fieldset>
+
+            <fieldset class="input-panel">
+                <legend>2. ป้อนข้อมูลนำเข้า (Input Parameters)</legend>
+                <table>
+                    <tr id="row1">
+                        <td width="45%" id="label1">ค่าที่ 1:</td>
+                        <td><input type="number" step="any" name="val1" required></td>
+                    </tr>
+                    <tr id="row2">
+                        <td id="label2">ค่าที่ 2:</td>
+                        <td><input type="number" step="any" name="val2" id="input2"></td>
+                    </tr>
+                    <tr id="row3">
+                        <td id="label3">ค่าที่ 3:</td>
+                        <td><input type="number" step="any" name="val3" id="input3"></td>
+                    </tr>
+                </table>
+                <br>
+                <button type="submit" class="btn">[ คำนวณผลลัพธ์ / EXECUTE ]</button>
+            </fieldset>
+        </form>
+
+        <fieldset>
+            <legend>3. หน้าจอแสดงผล (System Output)</legend>
+            <div class="output-box">
+                C:\SYSTEM\CALC&gt; 
+                {% if result %}
+                    {{ result }}
+                {% else %}
+                    พร้อมทำงาน... กรุณาเลือกเมนูและกรอกตัวเลข
+                {% endif %}
+            </div>
+        </fieldset>
+
+        <div class="footer">
+            WEST COAST OLD SCHOOL // 2PAC &amp; DR. DRE VIBES | POWERED BY PYTHON &amp; HTML
+        </div>
+    </div>
+</div>
+
+<script>
+    const menuConfig = {
+        "1":  ["ความยาวของสี่เหลี่ยม:", "ความกว้างของสี่เหลี่ยม:", null],
+        "2":  ["ความยาวฐานของสามเหลี่ยม:", "ความสูงของสามเหลี่ยม:", null],
+        "3":  ["รัศมีของวงกลม:", null, null],
+        "4":  ["จำนวนคนในกลุ่ม:", null, null],
+        "5":  ["ความสูงสี่เหลี่ยมคางหมู:", "ด้านคู่ขนานที่ 1:", "ด้านคู่ขนานที่ 2:"],
+        "6":  ["กรอกส่วนย่อย (Part):", "จำนวนทั้งหมด (Total):", null],
+        "7":  ["ความยาว (เซนติเมตร):", null, null],
+        "8":  ["ความยาว (เซนติเมตร):", null, null],
+        "9":  ["กรอกตัวเลขจำนวนเต็ม:", null, null],
+        "10": ["อุณหภูมิ (°C):", null, null],
+        "11": ["ตัวเลขที่ต้องการตรวจสอบ:", null, null],
+        "12": ["ระยะทางที่ลมเคลื่อนที่ (เมตร):", "เวลาที่ใช้ (วินาที):", null],
+        "13": ["อุณหภูมิอากาศ (°C):", null, null],
+        "14": ["ความถี่ของแสง (Hz):", "ความยาวคลื่น (เมตร):", null],
+        "15": ["ระยะทางสนามแข่ง (กม.):", "เวลา (นาที):", "เวลา (วินาที):"]
+    };
+
+    function updateFields() {
+        const menu = document.getElementById("menuSelect").value;
+        const labels = menuConfig[menu];
+
+        document.getElementById("label1").innerText = labels[0];
+
+        if (labels[1]) {
+            document.getElementById("row2").style.display = "table-row";
+            document.getElementById("label2").innerText = labels[1];
+            document.getElementById("input2").required = true;
+        } else {
+            document.getElementById("row2").style.display = "none";
+            document.getElementById("input2").required = false;
+        }
+
+        if (labels[2]) {
+            document.getElementById("row3").style.display = "table-row";
+            document.getElementById("label3").innerText = labels[2];
+            document.getElementById("input3").required = true;
+        } else {
+            document.getElementById("row3").style.display = "none";
+            document.getElementById("input3").required = false;
+        }
+    }
+
+    function createFloatingShapes() {
+        const container = document.getElementById("floatingBg");
+        const symbols = ["▲", "■", "♥", "💜", "💖", "✨", "⚡", "★", "✦", "999", "🎵", "💎"];
+        const colors = ["#ff6ec7", "#38bdf8", "#c084fc", "#f472b6", "#22d3ee", "#e879f9"];
+        const total = 34;
+
+        for (let i = 0; i < total; i++) {
+            const el = document.createElement("span");
+            el.className = "floater";
+            el.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            el.style.left = Math.random() * 100 + "vw";
+            el.style.fontSize = (16 + Math.random() * 22) + "px";
+            el.style.color = colors[Math.floor(Math.random() * colors.length)];
+            el.style.animationDuration = (8 + Math.random() * 12) + "s";
+            el.style.animationDelay = (-Math.random() * 15) + "s";
+            container.appendChild(el);
+        }
+    }
+
+    window.onload = function() {
+        updateFields();
+        createFloatingShapes();
+    };
+</script>
+
+</body>
+</html>
